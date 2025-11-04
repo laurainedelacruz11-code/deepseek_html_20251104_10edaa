@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunnySip Fruity Soda | Taste the Sunshine!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --cream: #FFFDD0;
+            --light-yellow: #FFF9C4;
+            --yellow: #FFEB3B;
+            --dark-yellow: #FBC02D;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--text-dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-yellow);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            height: 50px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--dark-yellow);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-yellow) 100%);
+            padding: 150px 0 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+        
+        /* Menu Section */
+        .menu {
+            background-color: var(--white);
+            text-align: center;
+        }
+        
+        .menu h2 {
+            font-size: 2.5rem;
+        }
+        
+        .menu-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .menu-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-card-image {
+            height: 200px;
+            background-color: var(--light-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .menu-card-content {
+            padding: 20px;
+        }
+        
+        .menu-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .menu-card .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--dark-yellow);
+            margin-bottom: 15px;
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            background-color: var(--cream);
+            text-align: center;
+        }
+        
+        .reviews h2 {
+            font-size: 2.5rem;
+        }
+        
+        .review-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .review-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .review-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            color: var(--dark-yellow);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--light-yellow);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--text-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            line-height: 40px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--dark-yellow);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            color: var(--text-light);
+        }
+        
+        /* Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .chat-bubble {
+            background-color: var(--yellow);
+            color: var(--text-dark);
+            padding: 15px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            max-width: 300px;
+        }
+        
+        .chat-bubble i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .chat-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 320px;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background-color: var(--yellow);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-header h3 {
+            margin: 0;
+        }
+        
+        .close-chat {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .chat-body {
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background-color: var(--cream);
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            background-color: var(--light-yellow);
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .chat-footer {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+        }
+        
+        .chat-footer input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            margin-right: 10px;
+        }
+        
+        .chat-footer button {
+            background-color: var(--yellow);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .chat-window {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1 style="color: var(--dark-yellow); font-size: 1.8rem;">SunnySip</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>SunnySip Fruity Soda</h1>
+            <p>"Taste the Sunshine in Every Sip!" ☀️</p>
+            <a href="#menu" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>🌈 Rainbow Refreshers — Only ₱25 Each!</h2>
+            <div class="menu-cards">
+                <div class="menu-card">
+                    <div class="menu-card-image" style="background-color: #E3F2FD;">
+                        <i class="fas fa-wine-bottle" style="color: #1976D2;"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>🫐 Blueberry</h3>
+                        <p class="price">₱25</p>
+                        <button class="btn add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-image" style="background-color: #F3E5F5;">
+                        <i class="fas fa-wine-bottle" style="color: #7B1FA2;"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>🍇 Grapes</h3>
+                        <p class="price">₱25</p>
+                        <button class="btn add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-image" style="background-color: #FFEBEE;">
+                        <i class="fas fa-wine-bottle" style="color: #D32F2F;"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>🍓 Strawberry</h3>
+                        <p class="price">₱25</p>
+                        <button class="btn add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-card-image" style="background-color: #E8F5E9;">
+                        <i class="fas fa-wine-bottle" style="color: #388E3C;"></i>
+                    </div>
+                    <div class="menu-card-content">
+                        <h3>🍏 Green Apple</h3>
+                        <p class="price">₱25</p>
+                        <button class="btn add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2>⭐ What Our Customers Say</h2>
+            <div class="review-cards">
+                <div class="review-card">
+                    <p class="review-text">"Super refreshing and affordable!"</p>
+                    <p class="review-author">– Mia 🌞</p>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">"Perfect drink for a hot day!"</p>
+                    <p class="review-author">– Ken 🍹</p>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">"Love the fruity flavors and the colors!"</p>
+                    <p class="review-author">– Lea 💛</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1ZKkMebQyZ/" target="_blank" title="Follow us on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+                <p class="copyright">© 2025 SunnySip Fruity Soda | Taste the Sunshine!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot">
+        <div class="chat-bubble" id="chatBubble">
+            <i class="fas fa-comment"></i>
+            <span>Hi! 😊 Want to place an order? Chat with SunnySip now!</span>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>SunnySip Assistant</h3>
+                <button class="close-chat" id="closeChat">✕</button>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="chat-message bot-message">
+                    Hi there! 😊 I'm here to help you order our refreshing SunnySip sodas. What flavor would you like?
+                </div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chatbot functionality
+        const chatBubble = document.getElementById('chatBubble');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChat = document.getElementById('closeChat');
+        const chatBody = document.getElementById('chatBody');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+        
+        // Open chat window
+        chatBubble.addEventListener('click', () => {
+            chatWindow.style.display = 'block';
+        });
+        
+        // Close chat window
+        closeChat.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+        });
+        
+        // Send message
+        function sendUserMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-message user-message';
+                userMessage.textContent = message;
+                chatBody.appendChild(userMessage);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Scroll to bottom
+                chatBody.scrollTop = chatBody.scrollHeight;
+                
+                // Simulate bot response after a delay
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'chat-message bot-message';
+                    
+                    if (message.toLowerCase().includes('blueberry') || 
+                        message.toLowerCase().includes('grape') || 
+                        message.toLowerCase().includes('strawberry') || 
+                        message.toLowerCase().includes('apple')) {
+                        botMessage.textContent = "Great choice! How many bottles would you like to order?";
+                    } else if (message.match(/\d+/)) {
+                        botMessage.textContent = "Perfect! Your order has been placed. We'll send you a confirmation shortly. Thank you for choosing SunnySip! 🍹";
+                    } else {
+                        botMessage.textContent = "We have four delicious flavors: Blueberry, Grape, Strawberry, and Green Apple. Which one would you like to try?";
+                    }
+                    
+                    chatBody.appendChild(botMessage);
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+            }
+        }
+        
+        sendMessage.addEventListener('click', sendUserMessage);
+        
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendUserMessage();
+            }
+        });
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const flavor = button.parentElement.querySelector('h3').textContent;
+                alert(`Added ${flavor} to your cart! 🛒`);
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
